@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mikro Kontrol</title>
+<style>
+    /* Yazı tipi tanımlama */
+    @font-face {
+        font-family: 'Oswald-Light';
+        src: url('fonts/Oswald-Light.ttf');
+    }
+
+    body { 
+        background-color: #ffffff; 
+        display: flex; 
+        flex-direction: column; 
+        align-items: center; 
+        justify-content: center; 
+        height: 100vh; 
+        margin: 0; 
+        font-family: 'Oswald-Light', sans-serif;
+    }
+
+.svg-button { 
+        cursor: pointer; 
+        outline: none;
+        -webkit-tap-highlight-color: transparent;
+        
+        /* KRİTİK AYARLAR: Her butonun kendi içinde küçülmesini sağlar */
+        transform-box: fill-box; 
+        transform-origin: center; 
+        
+      transition: transform 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .svg-button:active { 
+        transform: scale(0.85); /* 0.9 yerine 0.85 yaparak efekti netleştirdik */
+    }
+
+    .svg-button circle { 
+        fill: #000000; 
+        stroke: #ffffff; 
+        stroke-width: 2; 
+        transition: fill 0.2s ease; 
+    }
+
+    .svg-button:active circle { 
+        fill: #004786; 
+        stroke: #ffffff;
+    }
+
+    /* SVG içindeki metinlerin seçilmesini engelleme */
+    text {
+        user-select: none;
+        pointer-events: none;
+    }
+</style>
+</head>
+<body>
+
+    <svg width="120" height="600" viewBox="0 0 100 400" xmlns="http://www.w3.org/2000/svg">
+        <g class="svg-button" onclick="servoGonder(3)">
+            <circle cx="50" cy="60" r="40" />
+            <text x="50" y="68" text-anchor="middle" fill="white" font-size="24" font-weight="bold" pointer-events="none" font-family="Oswald-Light">3</text>
+        </g>
+        <g class="svg-button" onclick="servoGonder(2)">
+            <circle cx="50" cy="160" r="40" />
+            <text x="50" y="168" text-anchor="middle" fill="white" font-size="24" font-weight="bold" pointer-events="none" font-family="Oswald-Light">2</text>
+        </g>
+        <g class="svg-button" onclick="servoGonder(1)">
+            <circle cx="50" cy="260" r="40" />
+            <text x="50" y="268" text-anchor="middle" fill="white" font-size="24" font-weight="bold" pointer-events="none" font-family="Oswald-Light">1</text>
+        </g>
+        <g class="svg-button" onclick="servoGonder(0)">
+            <circle cx="50" cy="360" r="40" />
+            <text x="50" y="368" text-anchor="middle" fill="white" font-size="24" font-weight="bold" pointer-events="none" font-family="Oswald-Light">0</text>
+        </g>
+    </svg>
+
+    <script>
+      function servoGonder(butonId) {
+  // Başına IP adresini (varsayılan 192.168.4.1) ekledik
+  fetch(`http://192.168.4.1/servo?id=${butonId}`)
+    .then(response => {
+      if(response.ok) console.log("ID " + butonId + " gönderildi!");
+    })
+    .catch(err => console.error("Bağlantı hatası: ", err));
+}
+    </script>
+</body>
+</html>
